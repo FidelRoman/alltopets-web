@@ -10,7 +10,7 @@ import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 const services = [
   { img: "servicio-consulta", alt: "Veterinario auscultando con estetoscopio a un gato sobre la camilla", title: "Consulta veterinaria", text: "Revisión general y orientación para el cuidado y la salud de tu mascota.", msg: "Hola Alltopets, quisiera agendar una consulta para mi mascota" },
   { img: "servicio-vacunacion", alt: "Veterinaria aplicando una vacuna a un perro mestizo", title: "Vacunación", text: "Esquemas de vacunación para perros y gatos. Consulta cuál corresponde a tu mascota.", msg: "Hola Alltopets, quisiera información sobre vacunación para mi mascota" },
-  { img: "servicio-desparasitacion", alt: "Gato blanco de pelo largo sostenido con cuidado durante una revisión", title: "Desparasitación", text: "Prevención y control de parásitos internos y externos.", msg: "Hola Alltopets, quisiera información sobre desparasitación para mi mascota" },
+  { img: "servicio-desparasitacion-perro", alt: "Veterinario con estetoscopio sosteniendo a un perro pomerania", title: "Desparasitación", text: "Prevención y control de parásitos internos y externos.", msg: "Hola Alltopets, quisiera información sobre desparasitación para mi mascota" },
   { img: "servicio-grooming", alt: "Groomer bañando a un perro pequeño en una tina de peluquería canina", title: "Baño y grooming", text: "Higiene y cuidado del pelaje para que tu mascota luzca y se sienta bien.", msg: "Hola Alltopets, quisiera agendar baño y grooming para mi mascota" },
   { img: "servicio-cirugia", alt: "Manos con guantes vendando la pata de un gato tras un procedimiento", title: "Cirugías", text: "Procedimientos quirúrgicos. Escríbenos para evaluar el caso de tu mascota.", msg: "Hola Alltopets, quisiera consultar sobre una cirugía para mi mascota" },
   { img: "servicio-laboratorio", alt: "Insumos médicos y hoja de resultados de análisis clínicos", title: "Laboratorio y diagnóstico", text: "Apoyo diagnóstico para entender mejor la salud de tu mascota.", msg: "Hola Alltopets, quisiera información sobre análisis de laboratorio para mi mascota" },
@@ -52,9 +52,9 @@ function WaButton({ href = WA_URL, children, className = "" }: { href?: string; 
 }
 
 function Hero() {
-  const common = { alt: "Veterinario revisando con estetoscopio a un perro pomerania", fill: true, priority: true, quality: 75 } as const;
+  const common = { alt: "Mascota recibiendo atención en una consulta veterinaria", fill: true, priority: true, quality: 75 } as const;
   const { props: desktop } = getImageProps({ ...common, src: "/images/hero.webp", sizes: "100vw" });
-  const { props: mobile } = getImageProps({ ...common, src: "/images/hero-mobile.webp", sizes: "100vw" });
+  const { props: mobile } = getImageProps({ ...common, src: "/images/hero-movil-gato.webp", sizes: "100vw" });
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const { fill, style, ...img } = mobile;
 
@@ -63,7 +63,7 @@ function Hero() {
       <div className="hero-parallax absolute inset-x-0 top-0 -z-20 h-[64%] lg:h-full">
         <picture>
           <source media="(min-width: 768px)" srcSet={desktop.srcSet} sizes="100vw" />
-          <img {...img} alt={common.alt} fetchPriority="high" className="hero-zoom absolute inset-0 h-full w-full object-cover object-[38%_0%] md:object-[60%_30%] lg:object-center" />
+          <img {...img} alt={common.alt} fetchPriority="high" className="hero-zoom absolute inset-0 h-full w-full object-cover object-[50%_0%] md:object-[60%_30%] lg:object-center" />
         </picture>
       </div>
       <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[linear-gradient(to_top,var(--ink)_40%,rgb(13_37_34/0.6)_58%,rgb(13_37_34/0.1)_85%)] lg:bg-[linear-gradient(90deg,var(--ink)_0%,rgb(13_37_34/0.88)_35%,rgb(13_37_34/0.35)_65%,rgb(13_37_34/0.05)_100%)]" />
@@ -340,7 +340,7 @@ export default function Home() {
         {/* CTA final */}
         <section id="contacto" aria-labelledby="cta-title" className="relative isolate overflow-hidden px-5 py-28 text-center text-white sm:py-40">
           <div className="parallax absolute inset-x-0 -top-[8%] -z-20 h-[116%]">
-            <Image src="/images/cta.webp" alt="Un gatito tricolor y un perro de pelo blanco abrazados sobre una cama" fill sizes="100vw" className="object-cover object-[50%_40%]" />
+            <Image src="/images/cta-gatito-perro.webp" alt="Un gatito tricolor y un perro de pelo blanco abrazados sobre una cama" fill sizes="100vw" className="object-cover object-[50%_40%]" />
           </div>
           <div aria-hidden="true" className="absolute inset-0 -z-10 bg-ink/80" />
           <Reveal>
