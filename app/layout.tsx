@@ -1,10 +1,10 @@
 import type { Metadata, Viewport } from "next";
-import { Fredoka, Nunito } from "next/font/google";
+import { Fraunces, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import { BIZ } from "@/lib/info";
 
-const fredoka = Fredoka({ variable: "--font-fredoka", subsets: ["latin"], display: "swap" });
-const nunito = Nunito({ variable: "--font-nunito", subsets: ["latin"], display: "swap" });
+const fraunces = Fraunces({ variable: "--font-fraunces", subsets: ["latin"], display: "swap" });
+const jakarta = Plus_Jakarta_Sans({ variable: "--font-jakarta", subsets: ["latin"], display: "swap" });
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://alltopets-web.vercel.app";
 const title = "Veterinaria Alltopets · Breña, Lima";
@@ -20,7 +20,7 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", title, description },
 };
 
-export const viewport: Viewport = { themeColor: "#0d9488", width: "device-width", initialScale: 1 };
+export const viewport: Viewport = { themeColor: "#0f2a27", width: "device-width", initialScale: 1 };
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -46,7 +46,7 @@ const jsonLd = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="es-PE" className={`${fredoka.variable} ${nunito.variable}`}>
+    <html lang="es-PE" className={`${fraunces.variable} ${jakarta.variable}`}>
       <body className="min-h-dvh antialiased">
         <script
           type="application/ld+json"
